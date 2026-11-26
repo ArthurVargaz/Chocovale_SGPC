@@ -1,0 +1,26 @@
+[
+  {
+    "codigo": "R01",
+    "descricao": "Máquina 1 · Tradicional",
+    "tipo": "maquina",
+    "capacidade_horas_dia": 16,
+    "status": "disponivel",
+    "linha": "regular"
+  },
+  {
+    "codigo": "R02",
+    "descricao": "Máquina 2 · Tradicional adaptada para o Natal",
+    "tipo": "maquina",
+    "capacidade_horas_dia": 16,
+    "status": "disponivel",
+    "linha": "natal"
+  },
+  {
+    "codigo": "R03",
+    "descricao": "Máquina 3 · Sazonal",
+    "tipo": "maquina",
+    "capacidade_horas_dia": 16,
+    "status": "manutencao",
+    "linha": "natal"
+  }
+]

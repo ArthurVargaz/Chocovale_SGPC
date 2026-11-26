@@ -1,0 +1,72 @@
+[
+  {
+    "codigo": "M001",
+    "descricao": "Massa de cacau",
+    "tipo": "materia_prima",
+    "unidade_medida": "KG",
+    "prazo_reposicao_dias": 7
+  },
+  {
+    "codigo": "M002",
+    "descricao": "Manteiga de cacau",
+    "tipo": "materia_prima",
+    "unidade_medida": "KG",
+    "prazo_reposicao_dias": 10
+  },
+  {
+    "codigo": "M003",
+    "descricao": "Açúcar refinado",
+    "tipo": "materia_prima",
+    "unidade_medida": "KG",
+    "prazo_reposicao_dias": 3
+  },
+  {
+    "codigo": "M004",
+    "descricao": "Leite em pó integral",
+    "tipo": "materia_prima",
+    "unidade_medida": "KG",
+    "prazo_reposicao_dias": 5
+  },
+  {
+    "codigo": "M005",
+    "descricao": "Avelã torrada",
+    "tipo": "materia_prima",
+    "unidade_medida": "KG",
+    "prazo_reposicao_dias": 25
+  },
+  {
+    "codigo": "M006",
+    "descricao": "Lecitina de soja",
+    "tipo": "componente",
+    "unidade_medida": "KG",
+    "prazo_reposicao_dias": 10
+  },
+  {
+    "codigo": "M007",
+    "descricao": "Essência de baunilha",
+    "tipo": "componente",
+    "unidade_medida": "L",
+    "prazo_reposicao_dias": null
+  },
+  {
+    "codigo": "M008",
+    "descricao": "Embalagem padrão flow pack 100g",
+    "tipo": "embalagem",
+    "unidade_medida": "UN",
+    "prazo_reposicao_dias": 12
+  },
+  {
+    "codigo": "M009",
+    "descricao": "Embalagem especial de Natal 300g",
+    "tipo": "embalagem",
+    "unidade_medida": "UN",
+    "prazo_reposicao_dias": 30
+  },
+  {
+    "codigo": "M010",
+    "descricao": "Fita decorativa natalina",
+    "tipo": "embalagem",
+    "unidade_medida": "M",
+    "prazo_reposicao_dias": 30
+  }
+]

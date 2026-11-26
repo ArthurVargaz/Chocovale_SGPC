@@ -1,0 +1,12 @@
+[
+  { "material": "M001", "quantidade_disponivel": 420, "quantidade_reservada": 0, "estoque_minimo": 120, "data_atualizacao": "2026-11-26" },
+  { "material": "M002", "quantidade_disponivel": 260, "quantidade_reservada": 40, "estoque_minimo": 80, "data_atualizacao": "2026-11-26" },
+  { "material": "M003", "quantidade_disponivel": 600, "quantidade_reservada": 0, "estoque_minimo": 150, "data_atualizacao": "2026-11-26" },
+  { "material": "M004", "quantidade_disponivel": 180, "quantidade_reservada": 0, "estoque_minimo": 200, "data_atualizacao": "2026-11-26" },
+  { "material": "M005", "quantidade_disponivel": 120, "quantidade_reservada": 0, "estoque_minimo": 60, "data_atualizacao": "2026-11-26" },
+  { "material": "M006", "quantidade_disponivel": 15, "quantidade_reservada": 0, "estoque_minimo": 4, "data_atualizacao": "2026-11-26" },
+  { "material": "M007", "quantidade_disponivel": 2, "quantidade_reservada": 0, "estoque_minimo": 0.5, "data_atualizacao": "2026-11-26" },
+  { "material": "M008", "quantidade_disponivel": 6000, "quantidade_reservada": 500, "estoque_minimo": 1500, "data_atualizacao": "2026-11-26" },
+  { "material": "M009", "quantidade_disponivel": 1200, "quantidade_reservada": 0, "estoque_minimo": 1000, "data_atualizacao": "2026-11-26" },
+  { "material": "M010", "quantidade_disponivel": 1500, "quantidade_reservada": 0, "estoque_minimo": 400, "data_atualizacao": "2026-11-26" }
+]

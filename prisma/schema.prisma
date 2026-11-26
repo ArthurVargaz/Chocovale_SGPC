@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Linha {
+  regular
+  natal
+}
+
+enum TipoRecurso {
+  maquina
+  posto_manual
+  equipe
+}
+
+enum StatusRecurso {
+  disponivel
+  manutencao
+  inativo
+}
+
+enum TipoMaterial {
+  materia_prima
+  componente
+  embalagem
+}
+
+enum Prioridade {
+  alta
+  normal
+  baixa
+}
+
+enum StatusPedido {
+  pendente
+  em_producao
+  atendido
+  cancelado
+}
+
+enum StatusOrdem {
+  planejada
+  liberada
+  em_producao
+  concluida
+  cancelada
+}
+
+enum TipoApontamento {
+  inicio
+  parada
+  retomada
+  conclusao
+}
+
+enum TipoMovimento {
+  importacao
+  reserva
+  estorno
+  baixa
+}
+
+model Recurso {
+  codigo               String         @id
+  descricao            String
+  tipo                 TipoRecurso
+  capacidade_horas_dia Float
+  status               StatusRecurso
+  linha                Linha
+  etapas               EtapaRoteiro[]
+  ordens               Ordem[]
+
+  @@map("recursos")
+}
+
+model Material {
+  codigo               String             @id
+  descricao            String
+  tipo                 TipoMaterial
+  unidade_medida       String
+  prazo_reposicao_dias Int?
+  estoque              Estoque?
+  componentes          Componente[]
+  movimentos           MovimentoEstoque[]
+
+  @@map("materiais")
+}
+
+model Produto {
+  codigo         String         @id
+  descricao      String
+  unidade_medida String
+  lote_minimo    Int
+  ativo          Boolean
+  roteiro        EtapaRoteiro[]
+  componentes    Componente[]
+  pedidos        Pedido[]
+  ordens         Ordem[]
+  itens_ordem    ItemOrdem[]
+
+  @@map("produtos")
+}
+
+model EtapaRoteiro {
+  produto            String
+  sequencia          Int
+  recurso            String
+  tempo_unitario_min Float
+  produtoRef         Produto @relation(fields: [produto], references: [codigo], onDelete: Cascade)
+  recursoRef         Recurso @relation(fields: [recurso], references: [codigo])
+
+  @@id([produto, sequencia])
+  @@map("roteiro")
+}
+
+model Componente {
+  produto          String
+  material         String
+  quantidade       Float
+  perda_percentual Float?
+  produtoRef       Produto  @relation(fields: [produto], references: [codigo], onDelete: Cascade)
+  materialRef      Material @relation(fields: [material], references: [codigo])
+
+  @@id([produto, material])
+  @@map("estrutura_produtos")
+}
+
+model Estoque {
+  material              String   @id
+  quantidade_disponivel Float
+  quantidade_reservada  Float
+  estoque_minimo        Float
+  data_atualizacao      DateTime @db.Date
+  materialRef           Material @relation(fields: [material], references: [codigo])
+
+  @@map("estoque")
+}
+
+model Pedido {
+  numero       String       @id
+  cliente      String
+  produto      String
+  quantidade   Int
+  data_pedido  DateTime     @db.Date
+  data_entrega DateTime     @db.Date
+  prioridade   Prioridade
+  status       StatusPedido
+  produtoRef   Produto      @relation(fields: [produto], references: [codigo])
+
+  @@map("pedidos")
+}
+
+model Ordem {
+  numero                String             @id
+  produto               String
+  pedido                String?
+  prioridade            Prioridade
+  sequencia_programacao Int
+  quantidade_planejada  Int
+  quantidade_produzida  Int
+  data_emissao          DateTime           @db.Date
+  data_inicio_prevista  DateTime           @db.Date
+  data_fim_prevista     DateTime           @db.Date
+  data_conclusao        DateTime?          @db.Date
+  status                StatusOrdem
+  observacao            String?
+  linha                 Linha
+  maquina               String?
+  pedidos               String[]
+  produtoRef            Produto            @relation(fields: [produto], references: [codigo])
+  maquinaRef            Recurso?           @relation(fields: [maquina], references: [codigo])
+  itens                 ItemOrdem[]
+  apontamentos          Apontamento[]
+  movimentos            MovimentoEstoque[]
+
+  @@map("ordens_producao")
+}
+
+model ItemOrdem {
+  ordem                String
+  produto              String
+  quantidade_planejada Int
+  quantidade_produzida Int
+  ordemRef             Ordem   @relation(fields: [ordem], references: [numero], onDelete: Cascade)
+  produtoRef           Produto @relation(fields: [produto], references: [codigo])
+
+  @@id([ordem, produto])
+  @@map("itens_ordem")
+}
+
+model Apontamento {
+  id        Int             @id @default(autoincrement())
+  ordem     String
+  tipo      TipoApontamento
+  data_hora DateTime        @default(now())
+  ordemRef  Ordem           @relation(fields: [ordem], references: [numero], onDelete: Cascade)
+
+  @@map("apontamentos")
+}
+
+model MovimentoEstoque {
+  id          Int           @id @default(autoincrement())
+  material    String
+  ordem       String?
+  tipo        TipoMovimento
+  quantidade  Float
+  data_hora   DateTime      @default(now())
+  materialRef Material      @relation(fields: [material], references: [codigo])
+  ordemRef    Ordem?        @relation(fields: [ordem], references: [numero], onDelete: SetNull)
+
+  @@map("movimentos_estoque")
+}

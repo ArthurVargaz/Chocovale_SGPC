@@ -1,0 +1,38 @@
+[
+  {
+    "codigo": "P001",
+    "descricao": "Barra de Chocolate ao Leite Padrão 100g",
+    "unidade_medida": "UN",
+    "lote_minimo": 40,
+    "ativo": true,
+    "roteiro": [
+      { "sequencia": 1, "recurso": "R01", "tempo_unitario_min": 0.15 },
+      { "sequencia": 2, "recurso": "R01", "tempo_unitario_min": 0.25 },
+      { "sequencia": 3, "recurso": "R01", "tempo_unitario_min": 0.1 }
+    ]
+  },
+  {
+    "codigo": "P002",
+    "descricao": "Barra de Chocolate Branco Padrão 100g",
+    "unidade_medida": "UN",
+    "lote_minimo": 40,
+    "ativo": true,
+    "roteiro": [
+      { "sequencia": 1, "recurso": "R01", "tempo_unitario_min": 0.15 },
+      { "sequencia": 2, "recurso": "R01", "tempo_unitario_min": 0.25 },
+      { "sequencia": 3, "recurso": "R01", "tempo_unitario_min": 0.1 }
+    ]
+  },
+  {
+    "codigo": "P003",
+    "descricao": "Barra de Chocolate com Avelã Tamanho Família Edição de Natal 300g",
+    "unidade_medida": "UN",
+    "lote_minimo": 25,
+    "ativo": true,
+    "roteiro": [
+      { "sequencia": 1, "recurso": "R02", "tempo_unitario_min": 0.3 },
+      { "sequencia": 2, "recurso": "R02", "tempo_unitario_min": 0.5 },
+      { "sequencia": 3, "recurso": "R02", "tempo_unitario_min": 0.2 }
+    ]
+  }
+]
