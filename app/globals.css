@@ -775,6 +775,20 @@ body {
   color: var(--creme-400);
 }
 
+.carregando {
+  color: var(--creme-400);
+}
+
+.carregando .placeholder {
+  display: block;
+  border-radius: 0.4rem;
+}
+
+.carregando-titulo {
+  width: min(16rem, 60%);
+  height: 2.25rem;
+}
+
 .cartao-ordem-viva {
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--creme-300);

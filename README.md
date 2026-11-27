@@ -51,7 +51,7 @@ Telas: **Visão Geral · Pedidos · Ordens de Produção · Estoque · Recursos 
 
 ## Como usar
 
-> 🔗 **Acesso:** link em breve. Não há login: todas as telas ficam disponíveis direto.
+> 🔗 **Acesso:** [chocovale-sgpc.vercel.app](https://chocovale-sgpc.vercel.app/)
 
 ### Primeiros passos
 
