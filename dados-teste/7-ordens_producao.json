@@ -1,0 +1,40 @@
+[
+  {
+    "numero": "OP-0001",
+    "produto": "P001",
+    "pedido": "PED-0010",
+    "prioridade": "normal",
+    "sequencia_programacao": 1,
+    "quantidade_planejada": 300,
+    "quantidade_produzida": 300,
+    "data_emissao": "2026-11-30",
+    "data_inicio_prevista": "2026-11-30",
+    "data_fim_prevista": "2026-11-30",
+    "data_conclusao": "2026-11-30",
+    "status": "concluida",
+    "observacao": null,
+    "linha": "regular",
+    "maquina": "R01",
+    "pedidos": ["PED-0010"],
+    "itens": [{ "produto": "P001", "quantidade_planejada": 300, "quantidade_produzida": 300 }]
+  },
+  {
+    "numero": "OP-0002",
+    "produto": "P002",
+    "pedido": "PED-0009",
+    "prioridade": "baixa",
+    "sequencia_programacao": 2,
+    "quantidade_planejada": 40,
+    "quantidade_produzida": 0,
+    "data_emissao": "2026-11-30",
+    "data_inicio_prevista": "2026-11-30",
+    "data_fim_prevista": "2026-11-30",
+    "data_conclusao": null,
+    "status": "planejada",
+    "observacao": null,
+    "linha": "regular",
+    "maquina": null,
+    "pedidos": ["PED-0009"],
+    "itens": [{ "produto": "P002", "quantidade_planejada": 40, "quantidade_produzida": 0 }]
+  }
+]

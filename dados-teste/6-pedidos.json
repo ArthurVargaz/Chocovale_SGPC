@@ -4,8 +4,8 @@
     "cliente": "Supermercado Bela Vista",
     "produto": "P001",
     "quantidade": 1200,
-    "data_pedido": "2026-11-16",
-    "data_entrega": "2026-12-04",
+    "data_pedido": "2026-11-30",
+    "data_entrega": "2026-12-07",
     "prioridade": "alta",
     "status": "pendente"
   },
@@ -14,8 +14,8 @@
     "cliente": "Rede Sabor do Vale",
     "produto": "P002",
     "quantidade": 800,
-    "data_pedido": "2026-11-17",
-    "data_entrega": "2026-12-07",
+    "data_pedido": "2026-11-30",
+    "data_entrega": "2026-12-08",
     "prioridade": "normal",
     "status": "pendente"
   },
@@ -24,8 +24,8 @@
     "cliente": "Distribuidora Doce Sul",
     "produto": "P001",
     "quantidade": 2000,
-    "data_pedido": "2026-11-18",
-    "data_entrega": "2026-12-10",
+    "data_pedido": "2026-11-30",
+    "data_entrega": "2026-12-11",
     "prioridade": "normal",
     "status": "pendente"
   },
@@ -34,8 +34,8 @@
     "cliente": "Mercado Central do Vale",
     "produto": "P003",
     "quantidade": 500,
-    "data_pedido": "2026-11-19",
-    "data_entrega": "2026-12-08",
+    "data_pedido": "2026-11-30",
+    "data_entrega": "2026-12-07",
     "prioridade": "alta",
     "status": "pendente"
   },
@@ -44,8 +44,8 @@
     "cliente": "Empório das Flores",
     "produto": "P003",
     "quantidade": 300,
-    "data_pedido": "2026-11-20",
-    "data_entrega": "2026-12-11",
+    "data_pedido": "2026-12-01",
+    "data_entrega": "2026-12-09",
     "prioridade": "normal",
     "status": "pendente"
   },
@@ -54,8 +54,8 @@
     "cliente": "Comercial Rio Pardo",
     "produto": "P002",
     "quantidade": 400,
-    "data_pedido": "2026-11-21",
-    "data_entrega": "2026-12-14",
+    "data_pedido": "2026-12-01",
+    "data_entrega": "2026-12-11",
     "prioridade": "baixa",
     "status": "pendente"
   },
@@ -64,8 +64,8 @@
     "cliente": "Supermercados Família Kessler",
     "produto": "P003",
     "quantidade": 1500,
-    "data_pedido": "2026-11-23",
-    "data_entrega": "2026-12-16",
+    "data_pedido": "2026-12-01",
+    "data_entrega": "2026-12-10",
     "prioridade": "alta",
     "status": "pendente"
   },
@@ -74,8 +74,8 @@
     "cliente": "Distribuidora Planalto",
     "produto": "P001",
     "quantidade": 600,
-    "data_pedido": "2026-11-18",
-    "data_entrega": "2026-12-02",
+    "data_pedido": "2026-11-30",
+    "data_entrega": "2026-12-07",
     "prioridade": "normal",
     "status": "cancelado"
   },
@@ -84,9 +84,19 @@
     "cliente": "Confeitaria Aurora",
     "produto": "P002",
     "quantidade": 40,
-    "data_pedido": "2026-11-25",
-    "data_entrega": "2026-12-03",
+    "data_pedido": "2026-11-30",
+    "data_entrega": "2026-12-08",
     "prioridade": "baixa",
     "status": "pendente"
+  },
+  {
+    "numero": "PED-0010",
+    "cliente": "Mercearia Santa Rita",
+    "produto": "P001",
+    "quantidade": 300,
+    "data_pedido": "2026-11-30",
+    "data_entrega": "2026-12-07",
+    "prioridade": "normal",
+    "status": "atendido"
   }
 ]

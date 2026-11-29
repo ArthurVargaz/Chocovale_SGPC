@@ -73,7 +73,7 @@ confirmar.
 ### Dados de teste
 
 A pasta [`dados-teste/`](dados-teste/) tem arquivos prontos para testar o sistema, numerados na ordem da tabela acima.
-Importe um por um, do `1` ao `6`:
+Importe um por um, do `1` ao `7`:
 
 | # | Arquivo | O que traz |
 |:-:|---|---|
@@ -81,11 +81,12 @@ Importe um por um, do `1` ao `6`:
 | 2 | `2-materiais.json` | 10 materiais entre matérias-primas, componentes e embalagens |
 | 3 | `3-produtos.json` | 3 barras: 2 da linha Regular e 1 da linha Natal, com roteiro de 3 etapas |
 | 4 | `4-estrutura_produtos.json` | Lista de materiais de cada barra, com perda |
-| 5 | `5-estoque.json` | Posição de estoque, com um material abaixo do mínimo e alguns já reservados |
-| 6 | `6-pedidos.json` | 9 pedidos, incluindo um com falta de material e um cancelado |
+| 5 | `5-estoque.json` | Posição de estoque, com um material abaixo do mínimo e a reserva da OP pendente |
+| 6 | `6-pedidos.json` | 10 pedidos: pendentes (um com falta de material), um atendido e um cancelado |
+| 7 | `7-ordens_producao.json` | 2 OPs: uma concluída (300 un.) e uma pendente em *A programar* |
 
-Não há arquivo de ordens: as OPs são geradas no próprio sistema, marcando os pedidos na tela **Pedidos** e clicando
-em **Gerar OP**.
+Os demais pedidos pendentes servem para gerar novas OPs no próprio sistema, marcando-os na tela **Pedidos** e
+clicando em **Gerar OP**.
 
 ### Fluxo de produção
 
