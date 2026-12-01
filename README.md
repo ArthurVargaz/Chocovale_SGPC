@@ -32,6 +32,7 @@
   - [7. ordens_producao.json](#7-ordens_producaojson)
   - [Regras de consistência](#regras-de-consistência)
   - [Campos extras adotados](#campos-extras-adotados)
+- [Telas](#telas)
 
 ---
 
@@ -585,3 +586,33 @@ maior quantidade, e `quantidade_planejada`/`quantidade_produzida` recebem a soma
 </td>
 </tr>
 </table>
+
+---
+
+## Telas
+
+Telas do sistema com os [dados de teste](#dados-de-teste) importados e as OPs já em produção.
+
+### Visão Geral
+
+![Visão Geral](docs/telas/visao-geral.png)
+
+### Pedidos
+
+![Pedidos](docs/telas/pedidos.png)
+
+### Ordens de Produção
+
+![Ordens de Produção](docs/telas/ordens.png)
+
+### Estoque
+
+![Estoque](docs/telas/estoque.png)
+
+### Recursos
+
+![Recursos](docs/telas/recursos.png)
+
+### Produção
+
+![Produção](docs/telas/producao.png)
