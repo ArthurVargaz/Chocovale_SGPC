@@ -1,8 +1,10 @@
 import { z } from "zod";
-import type { Linha, StatusOrdem } from "@prisma/client";
+import type { Linha } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { carregarBase, indexar } from "@/lib/consultas";
 import { paraData } from "@/lib/datas";
-import { maquinaPadrao, STATUS_ABERTOS, STATUS_NO_QUADRO } from "@/lib/dominio/ordens";
+import { maquinaPadrao, proximoNumeroOrdem, STATUS_ABERTOS, STATUS_NO_QUADRO } from "@/lib/dominio/ordens";
+import { gravarProgramacao } from "@/lib/programacao";
 import { LINHAS } from "@/lib/rotulos";
 import {
   campoData,
@@ -195,54 +197,68 @@ export async function validarOrdens(dados: unknown[]): Promise<Validacao<OrdemIm
     }
   }
 
-  const numerosNoArquivo = new Set(validos.map((registro) => registro.valor.numero));
-  const finais: { numero: string; status: StatusOrdem; sequencia: number; pedidos: string[]; rotulo?: string }[] = [
-    ...existentes
-      .filter((ordem) => !numerosNoArquivo.has(ordem.numero))
-      .map((ordem) => ({ ...ordem, sequencia: ordem.sequencia_programacao })),
-    ...registros.map(({ rotulo, ordem }) => ({
-      numero: ordem.numero,
-      status: ordem.status,
-      sequencia: ordem.sequencia_programacao,
-      pedidos: ordem.pedidos,
-      rotulo,
-    })),
-  ];
+  const numerosExistentes = new Set(existentes.map((ordem) => ordem.numero));
+  const avisos: string[] = [];
+  for (const registro of registros) {
+    if (!numerosExistentes.has(registro.ordem.numero)) continue;
+    const novo = proximoNumeroOrdem([...existentes, ...registros.map((item) => item.ordem)]);
+    avisos.push(
+      `${registro.rotulo}: a ${registro.ordem.numero} já existe no sistema e não será alterada; a OP do arquivo entra como ${novo}.`,
+    );
+    registro.ordem.numero = novo;
+  }
+
   const sequencias = new Map<number, string>();
   const pedidoNaOrdem = new Map<string, string>();
-  for (const ordem of finais) {
+  for (const ordem of existentes) {
+    if (ordem.status === "cancelada") continue;
+    for (const pedido of ordem.pedidos) pedidoNaOrdem.set(pedido, ordem.numero);
+  }
+  for (const { rotulo, ordem } of registros) {
     if (STATUS_ABERTOS.includes(ordem.status)) {
-      const outra = sequencias.get(ordem.sequencia);
-      if (outra && ordem.rotulo) {
-        erros.push(`${ordem.rotulo}: sequencia_programacao ${ordem.sequencia} já usada pela ${outra} em aberto.`);
-      }
-      sequencias.set(ordem.sequencia, ordem.numero);
+      const outra = sequencias.get(ordem.sequencia_programacao);
+      if (outra) erros.push(`${rotulo}: sequencia_programacao ${ordem.sequencia_programacao} já usada pela ${outra} no arquivo.`);
+      sequencias.set(ordem.sequencia_programacao, ordem.numero);
     }
     if (ordem.status === "cancelada") continue;
     for (const pedido of ordem.pedidos) {
       const outra = pedidoNaOrdem.get(pedido);
-      if (outra && ordem.rotulo) erros.push(`${ordem.rotulo}: o pedido ${pedido} já está na ${outra}.`);
+      if (outra) {
+        erros.push(
+          `${rotulo}: o pedido ${pedido} já está na ${outra}${numerosExistentes.has(outra) ? ", que já existe no sistema" : " do arquivo"}.`,
+        );
+      }
       pedidoNaOrdem.set(pedido, ordem.numero);
     }
   }
 
-  const numerosExistentes = new Set(existentes.map((ordem) => ordem.numero));
-  const lista = registros.map((registro) => registro.ordem);
-  const criar = lista.filter((ordem) => !numerosExistentes.has(ordem.numero)).length;
-  return { erros, registros: lista, criar, atualizar: lista.length - criar };
+  const maiorSequencia = Math.max(
+    0,
+    ...existentes.filter((ordem) => STATUS_ABERTOS.includes(ordem.status)).map((ordem) => ordem.sequencia_programacao),
+  );
+  const lista = registros.map(({ ordem }) =>
+    STATUS_ABERTOS.includes(ordem.status)
+      ? { ...ordem, sequencia_programacao: maiorSequencia + ordem.sequencia_programacao }
+      : ordem,
+  );
+  return { erros, avisos, registros: lista, criar: lista.length, atualizar: 0 };
 }
 
 export const gravarOrdens: Gravador<OrdemImportada> = async (tx, registros) => {
+  const base = await carregarBase();
   for (const { numero, itens, data_emissao, data_inicio_prevista, data_fim_prevista, data_conclusao, ...resto } of registros) {
-    const dados = {
-      ...resto,
-      data_emissao: paraData(data_emissao),
-      data_inicio_prevista: paraData(data_inicio_prevista),
-      data_fim_prevista: paraData(data_fim_prevista),
-      data_conclusao: data_conclusao ? paraData(data_conclusao) : null,
-    };
-    await tx.ordem.upsert({ where: { numero }, create: { numero, ...dados }, update: dados });
-    await tx.itemOrdem.deleteMany({ where: { ordem: numero } });
+    await tx.ordem.create({
+      data: {
+        numero,
+        ...resto,
+        data_emissao: paraData(data_emissao),
+        data_inicio_prevista: paraData(data_inicio_prevista),
+        data_fim_prevista: paraData(data_fim_prevista),
+        data_conclusao: data_conclusao ? paraData(data_conclusao) : null,
+      },
+    });
     await tx.itemOrdem.createMany({ data: itens.map((item) => ({ ordem: numero, ...item })) });
   }
+  const todas = [...base.ordens, ...registros.map((ordem) => ({ ...ordem, apontamentos: [] }))];
+  await gravarProgramacao(tx, todas, todas, indexar(base));
 };

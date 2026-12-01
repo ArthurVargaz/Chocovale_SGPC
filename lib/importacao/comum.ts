@@ -15,6 +15,7 @@ export type TipoImportacao =
 
 export type Validacao<T> = {
   erros: string[];
+  avisos?: string[];
   registros: T[];
   criar: number;
   atualizar: number;

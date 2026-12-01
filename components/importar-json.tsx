@@ -135,6 +135,20 @@ export function ImportarJson({ tipo, rotulo, arquivo }: PropriedadesImportar) {
           </div>
         )}
 
+        {resultado?.ok && resultado.avisos.length > 0 && (
+          <div className="alert alert-warning mt-3 mb-0">
+            <div className="fw-semibold mb-2">
+              <i className="bi bi-info-circle-fill me-2" />
+              {resultado.avisos.length} aviso(s)
+            </div>
+            <ul className="lista-erros">
+              {resultado.avisos.map((aviso, indice) => (
+                <li key={indice}>{aviso}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {resultado && !resultado.ok && (
           <div className="alert alert-danger mt-3 mb-0">
             <div className="fw-semibold mb-2">

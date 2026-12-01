@@ -13,7 +13,7 @@ import { gravarProdutos, validarProdutos } from "@/lib/importacao/produtos";
 import { gravarRecursos, validarRecursos } from "@/lib/importacao/recursos";
 
 export type ResultadoImportacao =
-  | { ok: true; confirmado: boolean; criar: number; atualizar: number }
+  | { ok: true; confirmado: boolean; criar: number; atualizar: number; avisos: string[] }
   | { ok: false; erros: string[] };
 
 async function processar<T>(
@@ -28,7 +28,13 @@ async function processar<T>(
     await prisma.$transaction((tx) => gravar(tx, validacao.registros), { timeout: 60_000, maxWait: 10_000 });
     revalidatePath("/", "layout");
   }
-  return { ok: true, confirmado: confirmar, criar: validacao.criar, atualizar: validacao.atualizar };
+  return {
+    ok: true,
+    confirmado: confirmar,
+    criar: validacao.criar,
+    atualizar: validacao.atualizar,
+    avisos: validacao.avisos ?? [],
+  };
 }
 
 export async function importarArquivo(

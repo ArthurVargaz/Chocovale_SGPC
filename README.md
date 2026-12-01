@@ -112,6 +112,10 @@ Todos os dados entram no sistema pelos **botões de importação** das telas: o 
 **atualizados**; códigos novos são **criados**. A importação é **tudo ou nada**: se um registro tiver erro, nada é
 gravado.
 
+A exceção é o `ordens_producao.json`: ele **só adiciona OPs** e nunca altera as que já estão no sistema, para não
+desfazer o quadro. Se o número de uma OP do arquivo já existir, ela entra com o próximo número livre (a prévia avisa).
+Se um pedido do arquivo já estiver numa OP do sistema, a importação é recusada.
+
 | # | Arquivo | Conteúdo | Tela de importação |
 |:-:|---|---|---|
 | 1 | `recursos.json` | Máquinas, postos e equipes, com capacidade diária | Recursos |

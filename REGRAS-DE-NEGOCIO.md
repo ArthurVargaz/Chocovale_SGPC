@@ -87,6 +87,8 @@
 - Antes de gravar, o sistema mostra uma prévia e a lista de erros. A gravação é **tudo ou nada**: com qualquer erro,
   nada é gravado.
 - Código que já existe é **atualizado**; código novo é **criado**.
+- Exceção: importar ordens **só adiciona OPs** e nunca muda as que já estão no quadro. Se o número já existir, a OP do
+  arquivo entra com o próximo número livre.
 - Um pedido só pode estar em uma OP ativa.
 - Pedido que está numa OP em aberto não pode ter produto, quantidade, data do pedido ou status trocados.
 - Importar ordens **não mexe no estoque**: as reservas já vêm no arquivo de estoque.
