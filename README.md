@@ -51,7 +51,7 @@ Telas: **Visão Geral · Pedidos · Ordens de Produção · Estoque · Recursos 
 
 ## Como usar
 
-> 🔗 **Acesso:** [chocovale-sgpc.vercel.app](https://chocovale-sgpc.vercel.app/)
+> 🔗 **Link de Acesso:** [chocovale-sgpc.vercel.app](https://chocovale-sgpc.vercel.app/)
 
 ### Primeiros passos
 
